@@ -1,0 +1,51 @@
+{
+  "strategy": "P1",
+  "model": "models/Qwen2.5-7B-Instruct",
+  "lora": "/home/bochaoy/src/mulconir/checkpoints/ft2_followir_lora",
+  "seed": 42,
+  "elapsed_sec": 27.46,
+  "overall": {
+    "correct": 376,
+    "total": 500,
+    "invalid": 0,
+    "output_tokens": 2500,
+    "win_rate": 0.752
+  },
+  "domains": {
+    "Books": {
+      "correct": 64,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.64
+    },
+    "Movies": {
+      "correct": 84,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.84
+    },
+    "People": {
+      "correct": 72,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.72
+    },
+    "Medical Case": {
+      "correct": 77,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.77
+    },
+    "Legal Document": {
+      "correct": 79,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.79
+    }
+  }
+}

@@ -1,0 +1,27 @@
+
+# Models and checkpoints
+models/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Cache and logs
+.cache/
+*.log
+
+# Large datasets
+data/
+MultiConIR/
+
+# OS
+.DS_Store

@@ -1,0 +1,50 @@
+{
+  "strategy": "P2",
+  "model": "models/Qwen2.5-7B-Instruct",
+  "seed": 42,
+  "elapsed_sec": 132.45,
+  "overall": {
+    "correct": 350,
+    "total": 500,
+    "invalid": 13,
+    "output_tokens": 113968,
+    "win_rate": 0.7
+  },
+  "domains": {
+    "Books": {
+      "correct": 56,
+      "total": 100,
+      "invalid": 2,
+      "output_tokens": 19263,
+      "win_rate": 0.56
+    },
+    "Movies": {
+      "correct": 82,
+      "total": 100,
+      "invalid": 2,
+      "output_tokens": 19490,
+      "win_rate": 0.82
+    },
+    "People": {
+      "correct": 69,
+      "total": 100,
+      "invalid": 1,
+      "output_tokens": 29656,
+      "win_rate": 0.69
+    },
+    "Medical Case": {
+      "correct": 79,
+      "total": 100,
+      "invalid": 5,
+      "output_tokens": 21263,
+      "win_rate": 0.79
+    },
+    "Legal Document": {
+      "correct": 64,
+      "total": 100,
+      "invalid": 3,
+      "output_tokens": 24296,
+      "win_rate": 0.64
+    }
+  }
+}

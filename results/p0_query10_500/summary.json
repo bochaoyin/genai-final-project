@@ -1,0 +1,47 @@
+{
+  "model": "models/Qwen2.5-7B-Instruct",
+  "seed": 42,
+  "elapsed_sec": 23.53,
+  "overall": {
+    "correct": 341,
+    "total": 500,
+    "win_rate": 0.682
+  },
+  "domains": {
+    "Books": {
+      "correct": 56,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.56
+    },
+    "Movies": {
+      "correct": 79,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.79
+    },
+    "People": {
+      "correct": 63,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.63
+    },
+    "Medical Case": {
+      "correct": 70,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.7
+    },
+    "Legal Document": {
+      "correct": 73,
+      "total": 100,
+      "invalid": 0,
+      "output_tokens": 500,
+      "win_rate": 0.73
+    }
+  }
+}

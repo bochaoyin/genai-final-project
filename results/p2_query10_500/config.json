@@ -1,0 +1,14 @@
+{
+  "pairs": "data/p0_pairs.jsonl",
+  "model": "models/Qwen2.5-7B-Instruct",
+  "outdir": "results/p2_query10_500",
+  "per_domain": 100,
+  "seed": 42,
+  "batch_size": 16,
+  "max_model_len": 8192,
+  "max_tokens": 512,
+  "gpu_memory_utilization": 0.75,
+  "dry_run": false,
+  "prompt_template": "You are evaluating a multi-condition retrieval task. Perform explicit constraint-by-constraint verification before making the final decision.\n\nFirst, identify and enumerate all individual constraints in the query.\nSecond, evaluate EACH constraint for BOTH candidate documents, marking it as Satisfied, Violated, or Unknown based only on the provided information.\nThird, compare the verification results. A document is fully relevant only if all required constraints are satisfied. Do not treat missing information as satisfying a constraint, and do not let strong matches on other conditions compensate for an explicit violation.\n\nGenerate a concise checklist covering every constraint for both candidates, then select the document that best satisfies the complete query.\n\nQuery:\n{query}\n\nDocument A:\n{a}\n\nDocument B:\n{b}\n\nUse this output format:\nVerification:\n1. [constraint]: A [Satisfied/Violated/Unknown], B [Satisfied/Violated/Unknown]\n2. [constraint]: A [Satisfied/Violated/Unknown], B [Satisfied/Violated/Unknown]\n... (one line for every query constraint)\nFinal Answer: A or B",
+  "data_order": "same as P0 (DOMAINS order, first N per domain, random.Random(seed).getrandbits(1))"
+}

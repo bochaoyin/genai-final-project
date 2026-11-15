@@ -1,0 +1,155 @@
+{
+  "p0": {
+    "strategy": "P0",
+    "model": "models/Qwen2.5-7B-Instruct",
+    "lora": "/home/bochaoy/src/mulconir/checkpoints/ft2_followir_lora",
+    "seed": 42,
+    "elapsed_sec": 27.42,
+    "overall": {
+      "correct": 358,
+      "total": 500,
+      "invalid": 0,
+      "output_tokens": 2500,
+      "win_rate": 0.716
+    },
+    "domains": {
+      "Books": {
+        "correct": 60,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.6
+      },
+      "Movies": {
+        "correct": 81,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.81
+      },
+      "People": {
+        "correct": 66,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.66
+      },
+      "Medical Case": {
+        "correct": 73,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.73
+      },
+      "Legal Document": {
+        "correct": 78,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.78
+      }
+    }
+  },
+  "p1": {
+    "strategy": "P1",
+    "model": "models/Qwen2.5-7B-Instruct",
+    "lora": "/home/bochaoy/src/mulconir/checkpoints/ft2_followir_lora",
+    "seed": 42,
+    "elapsed_sec": 27.46,
+    "overall": {
+      "correct": 376,
+      "total": 500,
+      "invalid": 0,
+      "output_tokens": 2500,
+      "win_rate": 0.752
+    },
+    "domains": {
+      "Books": {
+        "correct": 64,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.64
+      },
+      "Movies": {
+        "correct": 84,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.84
+      },
+      "People": {
+        "correct": 72,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.72
+      },
+      "Medical Case": {
+        "correct": 77,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.77
+      },
+      "Legal Document": {
+        "correct": 79,
+        "total": 100,
+        "invalid": 0,
+        "output_tokens": 500,
+        "win_rate": 0.79
+      }
+    }
+  },
+  "p2": {
+    "strategy": "P2",
+    "model": "models/Qwen2.5-7B-Instruct",
+    "lora": "/home/bochaoy/src/mulconir/checkpoints/ft2_followir_lora",
+    "seed": 42,
+    "elapsed_sec": 153.35,
+    "overall": {
+      "correct": 339,
+      "total": 500,
+      "invalid": 14,
+      "output_tokens": 112387,
+      "win_rate": 0.678
+    },
+    "domains": {
+      "Books": {
+        "correct": 55,
+        "total": 100,
+        "invalid": 1,
+        "output_tokens": 18858,
+        "win_rate": 0.55
+      },
+      "Movies": {
+        "correct": 79,
+        "total": 100,
+        "invalid": 2,
+        "output_tokens": 19423,
+        "win_rate": 0.79
+      },
+      "People": {
+        "correct": 66,
+        "total": 100,
+        "invalid": 1,
+        "output_tokens": 29408,
+        "win_rate": 0.66
+      },
+      "Medical Case": {
+        "correct": 74,
+        "total": 100,
+        "invalid": 4,
+        "output_tokens": 20976,
+        "win_rate": 0.74
+      },
+      "Legal Document": {
+        "correct": 65,
+        "total": 100,
+        "invalid": 6,
+        "output_tokens": 23722,
+        "win_rate": 0.65
+      }
+    }
+  }
+}

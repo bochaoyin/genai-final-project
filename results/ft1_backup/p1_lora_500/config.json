@@ -1,0 +1,22 @@
+{
+  "pairs": "data/p0_pairs.jsonl",
+  "model": "models/Qwen2.5-7B-Instruct",
+  "lora": "/home/bochaoy/src/mulconir/checkpoints/ft1_multiconir_lora",
+  "prompts": [
+    "p0",
+    "p1",
+    "p2"
+  ],
+  "out_root": "results",
+  "per_domain": 100,
+  "seed": 42,
+  "batch_size": 16,
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.75,
+  "dry_run": false,
+  "strategy": "p1",
+  "outdir": "results/p1_lora_500",
+  "max_tokens": 24,
+  "prompt_template": "You are evaluating a multi-condition retrieval task.\n\nCarefully consider ALL requirements expressed in the query. Each constraint is important. A document that matches the general topic but violates specific conditions should not be considered fully relevant. Pay particular attention to restrictive details such as dates, categories, numerical requirements, and other qualifying conditions.\n\nSelect the document that best satisfies the complete set of constraints, rather than relying on overall semantic similarity.\n\nQuery:\n{query}\n\nDocument A:\n{a}\n\nDocument B:\n{b}\n\nOutput only one line in this exact format:\nFinal Answer: A or B",
+  "data_order": "P0/P1/P2: DOMAINS order, first N/domain, random.Random(seed).getrandbits(1)"
+}

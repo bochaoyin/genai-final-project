@@ -1,0 +1,45 @@
+{
+  "method": "Binary relevance scoring, rank by first-token Yes/No log-odds",
+  "model": "models/Qwen2.5-7B-Instruct",
+  "lora": "/home/bochaoy/src/mulconir/checkpoints/ft2_binary_lora",
+  "seed": 42,
+  "elapsed_sec": 68.05,
+  "overall": {
+    "correct": 448,
+    "total": 500,
+    "win_rate": 0.896,
+    "ties": 11
+  },
+  "domains": {
+    "Books": {
+      "correct": 89,
+      "total": 100,
+      "ties": 2,
+      "win_rate": 0.89
+    },
+    "Movies": {
+      "correct": 90,
+      "total": 100,
+      "ties": 0,
+      "win_rate": 0.9
+    },
+    "People": {
+      "correct": 89,
+      "total": 100,
+      "ties": 2,
+      "win_rate": 0.89
+    },
+    "Medical Case": {
+      "correct": 92,
+      "total": 100,
+      "ties": 1,
+      "win_rate": 0.92
+    },
+    "Legal Document": {
+      "correct": 88,
+      "total": 100,
+      "ties": 6,
+      "win_rate": 0.88
+    }
+  }
+}
