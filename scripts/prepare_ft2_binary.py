@@ -84,6 +84,7 @@ def main():
     p.add_argument('--source', default='data/followir/train.jsonl')
     p.add_argument('--output-dir', default='data/ft2_binary')
     p.add_argument('--protected-pairs', default='data/p0_pairs.jsonl')
+    p.add_argument('--also-protect-pairs', action='append', default=[])
     p.add_argument('--val-ratio', type=float, default=0.1)
     p.add_argument('--seed', type=int, default=42)
     args = p.parse_args()
@@ -93,12 +94,14 @@ def main():
         p.error(f'Missing input {args.source}')
 
     protected_q, protected_docs = set(), set()
-    if args.protected_pairs:
-        if not Path(args.protected_pairs).is_file():
-            p.error(f'Missing protected test file {args.protected_pairs}')
-        for row in jsonl(args.protected_pairs):
-            if row.get('query10'):
-                protected_q.add(fingerprint(row['query10']))
+    protected_paths = [path for path in [args.protected_pairs, *args.also_protect_pairs] if path]
+    for path in protected_paths:
+        if not Path(path).is_file():
+            p.error(f'Missing protected test file {path}')
+        for row in jsonl(path):
+            query = row.get('query', row.get('query10'))
+            if query:
+                protected_q.add(fingerprint(query))
             for k in ('positive', 'hard_negative'):
                 if row.get(k):
                     protected_docs.add(fingerprint(row[k]))
@@ -173,6 +176,7 @@ def main():
     write_jsonl(out / 'val.jsonl', [example(r) for r in val])
     stats = {
         'source':args.source, 'protected_test_file':args.protected_pairs,
+        'additional_protected_pairs':args.also_protect_pairs,
         'seed':args.seed, 'val_ratio_requested':args.val_ratio,
         'split_policy':'query+instruction and exact documents joined into connected components',
         'source_counts':dict(counts), 'eligible_source_rows':len(entries),

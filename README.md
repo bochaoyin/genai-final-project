@@ -4,7 +4,25 @@
 
 This project studies how **prompt design**, **supervised fine-tuning (SFT) with LoRA**, and **relevance-scoring formulations** affect an instruction-tuned language model's ability to choose a relevant document when a query contains many simultaneous constraints. We compare three prompting strategies (P0/P1/P2), two pairwise LoRA training corpora (MultiConIR and FollowIR), and a FollowIR-based binary relevance variation.
 
-> **Scope:** This is a **pairwise reranking/classification study**, not an end-to-end retrieval system. The two candidate documents are supplied to the model; the study measures whether it selects the positive over a designated hard negative. Results are from a fixed **500-pair diagnostic subset**, not the complete official benchmark.
+The model selects the positive from two supplied candidates. Sections 1–5 describe the 500-pair midpoint diagnostic results. The final experiment uses 2,000 pairs from 500 new source groups with the released Task 1 pairing.
+
+## Final frozen-model results
+
+| Conditions | P0 | P1 | P2 | Pairs per prompt |
+|---:|---:|---:|---:|---:|
+| 1 | 84.6% | 84.4% | 75.6% | 500 |
+| 4 | 77.6% | 79.6% | 79.6% | 500 |
+| 7 | 71.2% | 75.0% | 78.4% | 500 |
+| 10 | 61.0% | 62.8% | 71.4% | 500 |
+| **Overall** | **73.60%** | **75.45%** | **76.25%** | **2,000** |
+
+Across all matched pairs, P1 gained 1.85 percentage points over P0 (95% paired bootstrap interval 0.65 to 3.05). P2 gained 8.60 points over P1 at k=10 (4.80 to 12.40) and lost 8.80 points at k=1 (−12.20 to −5.40). P2 used 308,405 output tokens versus 10,019 for P1. The evaluation loops took 768.41 and 298.89 seconds, respectively. See `results/final_task1_base` for per-domain summaries and per-pair predictions and `results/final_task1_analysis` for paired intervals.
+
+The CPU BM25 replication covers all 23,070 official Task 1 comparisons. It matches the published Table 2 to two decimals at nine levels. At k=7 we obtained 38.12% versus the published 38.08%. See `results/final_bm25/summary.json` for all ten comparisons.
+
+Reversing candidate order on 200 selected pairs per prompt produced the same document choice on 50.5% of jointly valid pairs for P0, 51.0% for P1, and 58.8% for P2. See `results/final_task1_analysis_swap/position_bias.csv`. On the separate midpoint diagnostic pairs, frozen Qwen reached 87.4% with the same independent Yes/No scoring rule as the binary adapter's 89.6%. See `results/final_base_binary_500/summary.json`.
+
+The fresh MultiConIR FT-1 adapter trained for one epoch on 2,352 examples with 131 validation examples and 147 optimizer steps. Training and validation took 2,192.47 seconds on the RTX 5090 Laptop GPU. With P1 on the same 2,000 final pairs, it reached **84.35%** (1,687/2,000), a gain of **8.90 percentage points** over frozen P1 (95% paired bootstrap interval 7.05 to 10.85). Win rates at k=1, 4, 7, and 10 were 97.6%, 88.6%, 81.6%, and 69.6%. The run is in `results/final_task1_ft1`. The combined paired analysis is in `results/final_task1_analysis_complete`.
 
 ## Highlights
 
@@ -132,7 +150,7 @@ V1's native inference procedure scores each document **independently** using the
 |---|---:|---:|---:|
 | **V1 FollowIR Binary LoRA + relevance scoring** | **448/500** | **89.6%** | **11** |
 
-This is the **strongest observed FollowIR-based result**, but is **not a one-variable comparison** against FT-2 + P1 (75.2%): both the supervision target and inference/scoring formulation differ. No base-model binary-scoring control has been reported yet.
+This is the strongest observed FollowIR-based result. The comparison with FT-2 + P1 (75.2%) changes both the supervision target and the inference formulation. The final frozen-model control applies the same binary scoring rule and reaches 87.4% on these 500 pairs.
 
 ### Per-domain results for all versions
 
@@ -185,6 +203,78 @@ These are **logged inference-loop durations**, excluding model-loading overhead;
 5. **The detailed-verification prompt P2 consistently underperforms P1** for all four model versions and incurs considerably more output tokens; the tested SFT targets did not explicitly train checklist generation.
 
 ## 6. Reproducing the experiments
+
+### Final experiment protocol
+
+The original experiments below used `Query10/Positive/HN1` from the first 100 rows per domain. The released Task 1 scorer uses `Query{k}/Positive/HN{k}`. The final evaluation follows the released pairing, freezes the original P0/P1/P2 prompts, and uses 100 different source groups per domain across k = 1, 4, 7, and 10. Use the same candidate order for all three prompts and across levels within a source group. An order-swap run reverses every pair while keeping the prompts fixed. The original FT-1 training pool includes rows now reserved for final evaluation, so the final FT-1 checkpoint requires a new fit.
+
+1. On Windows with an RTX 5090, create a Python 3.12 environment, install the CUDA 12.8 wheel, and verify a GPU computation. A separate system CUDA Toolkit is unnecessary for this PyTorch wheel.
+
+   ```powershell
+   python -m uv --cache-dir .cache/uv venv --python 3.12 .venv
+   python -m uv --cache-dir .cache/uv pip install --python .venv/Scripts/python.exe torch==2.8.0 --index https://download.pytorch.org/whl/cu128
+   python -m uv --cache-dir .cache/uv pip install --python .venv/Scripts/python.exe -r requirements-final.txt
+   .venv/Scripts/python.exe -c "import torch; x=torch.ones((128,128),device='cuda',dtype=torch.bfloat16); print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(), (x@x)[0,0].item())"
+   ```
+
+2. Download the original data and the pinned weights. From the repo root, run the following in the activated project environment. The model download is about 15.2 GB.
+
+   ```bash
+   git clone https://github.com/EIT-NLP/MultiConIR.git MultiConIR
+   git -C MultiConIR checkout 9884fb3e1e5c06c9e026aa0042a679412dad1425
+   hf download jhu-clsp/FollowIR-train train.jsonl --repo-type dataset --revision 5451923 --local-dir data/followir
+   hf download Qwen/Qwen2.5-7B-Instruct --revision a09a35458c702b33eeacc393d103063234e8bc28 --local-dir models/Qwen2.5-7B-Instruct
+   ```
+
+3. Run CPU replication and prepare the final data and FT-1 training split. The BM25 wrapper calls the released scorer with the original CSVs and compares the domain-average strict win rate with the published Table 2. The final data manifest includes source-file hashes and group IDs. The training split excludes the final groups, screens for exact document overlap with the diagnostic and final examples, and screens for exact train/validation document overlap.
+
+   ```bash
+   python scripts/replicate_bm25.py --outdir results/final_bm25
+   python scripts/prepare_complexity.py --split diagnostic --per-domain 5 --outdir data/smoke_task1
+   python scripts/prepare_complexity.py --split heldout --outdir data/final_task1
+   python scripts/prepare_ft1.py --protected-groups data/final_task1/groups.jsonl --output-dir data/ft1_task1
+   python scripts/audit_ft1_overlap.py --out results/final_task1_overlap.json
+   ```
+
+4. Run the prompt comparison. From Ubuntu WSL2, check `/usr/lib/wsl/lib/nvidia-smi`. Create a separate environment with `uv venv --python 3.12 ~/.venvs/genai-final`, activate it, and install `vllm==0.11.1` with `uv pip install --torch-backend cu128 vllm==0.11.1 transformers==4.57.6 accelerate==1.11.0 peft==0.18.0`. The tested WSL2 setup also used `build-essential` and `python3-dev` for GPU-kernel compilation. Copy the completed model to the Linux filesystem for faster loading and point `--model` to that copy. On native Windows, the Transformers backend uses the same local model, tokenizer, and prompt templates. Throughput and predictions can vary by backend, so use the same backend for every cell of a comparison. Run the smoke set first with batch size 16 and a GPU memory fraction of 0.85. Adjust batch size downward if available GPU memory is lower.
+
+   ```bash
+   python -u scripts/eval_complexity.py --backend vllm --batch-size 64 --gpu-memory-utilization 0.85 \
+     --pairs data/final_task1/pairs.jsonl --outdir results/final_task1_base
+   python -u scripts/eval_complexity.py --backend vllm --batch-size 64 --gpu-memory-utilization 0.85 \
+     --pairs data/final_task1/pairs.jsonl --outdir results/final_task1_base_swap --groups-per-domain 10 --swap
+   python scripts/analyze_complexity.py --run results/final_task1_base \
+     --swap-run results/final_task1_base_swap --outdir results/final_task1_analysis
+   ```
+
+   To continue an interrupted evaluation, use the same arguments and output directory with `--resume`. The runner validates the saved configuration and skips completed pairs. The analysis computes 95% paired bootstrap intervals by resampling source groups within each domain.
+
+   For the k=1, 3, and 5 latency benchmark, generate the indexed pairs and run the timing script in the same vLLM environment.
+
+   ```bash
+   python scripts/prepare_complexity.py --split heldout --levels 1 3 5 --outdir data/latency_task1_135
+   python scripts/benchmark_complexity_latency.py --pairs data/latency_task1_135/pairs.jsonl \
+     --outdir results/final_task1_latency_135
+   ```
+
+   `latency.csv` reports mean per-request completion latency, mean time to first token, and the total wall time for each 500-request run. The timing uses batches of up to 64, with prefix caching disabled. Model initialization, prompt tokenization, and warm-up are excluded.
+
+5. Train FT-1 from the original Qwen base and evaluate the new checkpoint. The `train_ft1_lora.py` script trains only the answer tokens with LoRA. Start with this adapter before repeating the existing FollowIR recipes. For FollowIR final runs, pass `--also-protect-pairs data/final_task1/pairs.jsonl` to both FollowIR preprocessing commands. The default `--protected-pairs data/p0_pairs.jsonl` continues to protect the diagnostic pairs.
+
+   ```bash
+   python -u scripts/train_ft1_lora.py --data-dir data/ft1_task1 \
+     --output-dir checkpoints/ft1_task1 --epochs 1 --batch-size 1 --grad-accum 16 --max-length 4096
+   python -u scripts/eval_complexity.py --backend vllm --batch-size 64 --gpu-memory-utilization 0.85 \
+     --pairs data/final_task1/pairs.jsonl --lora checkpoints/ft1_task1 \
+     --prompts p1 --outdir results/final_task1_ft1
+   python scripts/analyze_complexity.py --run results/final_task1_base \
+     --swap-run results/final_task1_base_swap --adapter-run results/final_task1_ft1 \
+     --outdir results/final_task1_analysis_complete
+   ```
+
+   For the same-format binary control on the original diagnostic pairs, run `scripts/eval_ft2_binary.py` once with `--base` and once with `--lora checkpoints/ft2_binary_lora`. Give each run a unique `--outdir` and keep all other evaluation arguments fixed.
+
+6. Use the exact pairs, win rates, intervals, invalid counts, and timing in the poster and executive summary. The course poster uses the provided 3×3 layout with a three-panel header and a legible Human Work and AI Use disclosure. The final 5–6 page summary uses the course LaTeX template and includes a code overview with line references, related work, actual compute, and a research log. Submit a code-only archive separately, excluding datasets, checkpoints, and model weights.
 
 ### Dependencies
 

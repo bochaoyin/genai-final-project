@@ -1,0 +1,20 @@
+{
+  "model": "/home/yhw/.cache/genai-final-models/Qwen2.5-7B-Instruct",
+  "lora": null,
+  "backend": "vllm",
+  "swap": true,
+  "batch_size": 64,
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.85,
+  "dtype": "bfloat16",
+  "pairs_sha256": "f0d8b85426425d597a57dbb119f0539bcefc35a04c942f0f0796db818e8e2527",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "groups_per_domain": 10,
+  "vllm": "0.11.1",
+  "strategy": "p1",
+  "template": "You are evaluating a multi-condition retrieval task.\n\nCarefully consider ALL requirements expressed in the query. Each constraint is important. A document that matches the general topic but violates specific conditions should not be considered fully relevant. Pay particular attention to restrictive details such as dates, categories, numerical requirements, and other qualifying conditions.\n\nSelect the document that best satisfies the complete set of constraints, rather than relying on overall semantic similarity.\n\nQuery:\n{query}\n\nDocument A:\n{a}\n\nDocument B:\n{b}\n\nOutput only one line in this exact format:\nFinal Answer: A or B",
+  "max_new_tokens": 24,
+  "do_sample": false
+}

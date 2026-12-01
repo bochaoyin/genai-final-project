@@ -73,6 +73,18 @@ def collate(rows, pad_token_id):
     }
 
 
+def completion_loss(model, batch):
+    import torch.nn.functional as F
+
+    # Token t predicts label t+1. Project only positions that have a target in
+    # this batch so the 7B model does not materialize logits for the user prompt.
+    targets = batch['labels'][:, 1:]
+    positions = (targets != -100).any(dim=0).nonzero(as_tuple=True)[0]
+    logits = model(input_ids=batch['input_ids'], attention_mask=batch['attention_mask'],
+                   logits_to_keep=positions).logits
+    return F.cross_entropy(logits.float().flatten(0, 1), targets[:, positions].reshape(-1))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="models/Qwen2.5-7B-Instruct")
@@ -186,7 +198,7 @@ def main():
             rolling = 0.0
             for i, batch in enumerate(train_loader):
                 batch = {k: v.cuda(non_blocking=True) for k, v in batch.items()}
-                loss = model(**batch).loss
+                loss = completion_loss(model, batch)
                 (loss / args.grad_accum).backward()
                 rolling += loss.item()
                 update = (i + 1) % args.grad_accum == 0 or i + 1 == len(train_loader)
@@ -208,7 +220,7 @@ def main():
             with torch.inference_mode():
                 for batch in val_loader:
                     batch = {k: v.cuda(non_blocking=True) for k, v in batch.items()}
-                    val_loss_sum += model(**batch).loss.item()
+                    val_loss_sum += completion_loss(model, batch).item()
             eval_loss = val_loss_sum / len(val_loader)
             result = {"epoch": epoch, "global_step": global_step,
                       "train_last_loss": loss.item(), "val_loss": eval_loss,

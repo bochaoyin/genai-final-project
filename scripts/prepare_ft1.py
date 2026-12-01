@@ -45,6 +45,8 @@ def main():
     ap.add_argument('--data-dir', default='MultiConIR/datasets/Task1')
     ap.add_argument('--output-dir', default='data/ft1')
     ap.add_argument('--heldout-per-domain',type=int,default=100)
+    ap.add_argument('--protected-groups', type=Path,
+                    help='Reserve all source groups and document variants in a complexity groups.jsonl')
     ap.add_argument('--val-ratio',type=float,default=.1)
     ap.add_argument('--seed',type=int,default=42)
     args=ap.parse_args()
@@ -60,7 +62,7 @@ def main():
         if not all(k in rows[0] for k in required): raise SystemExit(f'Missing columns in {src}; available: {list(rows[0])}')
         if len(rows)<args.heldout_per_domain: raise SystemExit(f'{domain}: only {len(rows)} rows')
         for i, row in enumerate(rows):
-            q,p,n=(row[k].strip() for k in required)
+            q,p,n=(row[k].replace('\r\n', '\n').strip() for k in required)
             if not q or not p or not n or p==n: raise SystemExit(f'Bad row {domain} {i}')
             r={'domain':domain,'id':f'{domain}_{i}','query':q,'positive':p,'negative':n,'group':digest(p)}
             allrows.append(r)
@@ -68,6 +70,22 @@ def main():
     protected={r['group'] for r in heldout}
     excluded=[r for r in allrows if r['group'] in protected and r not in heldout]
     eligible=[r for r in allrows if r['group'] not in protected]
+    final_ids = set()
+    final_docs = set()
+    excluded_final = []
+    if args.protected_groups:
+        with args.protected_groups.open(encoding='utf-8') as handle:
+            final_groups = [json.loads(line) for line in handle if line.strip()]
+        final_ids = {row['group_id'] for row in final_groups}
+        final_docs = {key for row in final_groups for key in row['document_hashes']}
+        if not final_ids or not final_docs or not final_ids <= {r['id'] for r in eligible}:
+            ap.error('Protected groups must refer to eligible rows outside the midway set')
+        diagnostic_docs = {digest(r[field]) for r in heldout for field in ('positive', 'negative')}
+        blocked_docs = final_docs | diagnostic_docs
+        excluded_final = [r for r in eligible if r['id'] in final_ids or
+                          not blocked_docs.isdisjoint((r['group'], digest(r['negative'])))]
+        excluded_ids = {r['id'] for r in excluded_final}
+        eligible = [r for r in eligible if r['id'] not in excluded_ids]
     groups=defaultdict(list)
     for r in eligible: groups[r['group']].append(r)
     # Shuffle positive-document groups, not rows; any identical Positive stays together.
@@ -77,6 +95,14 @@ def main():
     valkeys=set(keys[:n_val])
     trainrows=[r for r in eligible if r['group'] not in valkeys]
     valrows=[r for r in eligible if r['group'] in valkeys]
+    excluded_val_overlap = 0
+    if args.protected_groups:
+        validation_docs = {digest(r[field]) for r in valrows for field in ('positive', 'negative')}
+        isolated_train = [r for r in trainrows if validation_docs.isdisjoint((r['group'], digest(r['negative'])))]
+        excluded_val_overlap = len(trainrows) - len(isolated_train)
+        trainrows = isolated_train
+        fitting_docs = {digest(r[field]) for r in trainrows + valrows for field in ('positive', 'negative')}
+        assert final_docs.isdisjoint(fitting_docs)
     assert protected.isdisjoint({r['group'] for r in trainrows+valrows})
     assert {r['group'] for r in trainrows}.isdisjoint({r['group'] for r in valrows})
     train=[]
@@ -101,6 +127,12 @@ def main():
             'val_positive_groups':len({r['group'] for r in valrows}),
             'model_target':'Final Answer: A/B (P0 format); no checklist supervision',
             'warning':'test_reference_only is NOT for training; baseline uses data/p0_pairs.jsonl with seed 42 and original sample order'}
+    if args.protected_groups:
+        report.update(protected_groups_file=str(args.protected_groups), protected_final_groups=len(final_ids),
+                      protected_final_document_hashes=len(final_docs),
+                      rows_excluded_by_extra_protection=len(excluded_final),
+                      train_rows_excluded_for_validation_document_overlap=excluded_val_overlap,
+                      final_exact_document_overlap=0)
     (out/'split_report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2,ensure_ascii=False))
     print('Saved:',out/'train.jsonl',out/'val.jsonl',out/'split_report.json')

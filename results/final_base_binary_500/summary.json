@@ -1,0 +1,45 @@
+{
+  "method": "Binary relevance scoring, rank by first-token Yes/No log-odds",
+  "model": "/home/yhw/.cache/genai-final-models/Qwen2.5-7B-Instruct",
+  "lora": null,
+  "seed": 42,
+  "elapsed_sec": 144.86,
+  "overall": {
+    "correct": 437,
+    "total": 500,
+    "win_rate": 0.874,
+    "ties": 13
+  },
+  "domains": {
+    "Books": {
+      "correct": 84,
+      "total": 100,
+      "ties": 3,
+      "win_rate": 0.84
+    },
+    "Movies": {
+      "correct": 88,
+      "total": 100,
+      "ties": 1,
+      "win_rate": 0.88
+    },
+    "People": {
+      "correct": 82,
+      "total": 100,
+      "ties": 6,
+      "win_rate": 0.82
+    },
+    "Medical Case": {
+      "correct": 93,
+      "total": 100,
+      "ties": 1,
+      "win_rate": 0.93
+    },
+    "Legal Document": {
+      "correct": 90,
+      "total": 100,
+      "ties": 2,
+      "win_rate": 0.9
+    }
+  }
+}

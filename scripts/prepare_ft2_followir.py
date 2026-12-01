@@ -70,6 +70,7 @@ def main():
     ap.add_argument('--source', default='data/followir/train.jsonl')
     ap.add_argument('--output-dir', default='data/ft2_followir')
     ap.add_argument('--protected-pairs', default='data/p0_pairs.jsonl')
+    ap.add_argument('--also-protect-pairs', action='append', default=[])
     ap.add_argument('--val-ratio', type=float, default=0.1)
     ap.add_argument('--seed', type=int, default=42)
     args = ap.parse_args()
@@ -81,15 +82,16 @@ def main():
 
     protected_docs = set()
     protected_keys = set()
-    if args.protected_pairs:
-        protected = Path(args.protected_pairs)
+    protected_paths = [path for path in [args.protected_pairs, *args.also_protect_pairs] if path]
+    for path in protected_paths:
+        protected = Path(path)
         if not protected.is_file():
             ap.error(f'Protected MultiConIR test file missing: {protected}')
         for test in load_jsonl(protected):
             for field in ('positive', 'hard_negative'):
                 if test.get(field):
                     protected_docs.add(key_hash(test[field]))
-            protected_keys.add(key_hash(test.get('query10', '')))
+            protected_keys.add(key_hash(test.get('query', test.get('query10', ''))))
 
     groups = defaultdict(lambda: {True: [], False: [], 'query': '', 'instruction': ''})
     counts = Counter()
@@ -136,7 +138,8 @@ def main():
 
     report = {'source': str(source), 'seed': args.seed,
               'val_ratio': args.val_ratio, 'pairing_policy': 'opposite labels for same query AND same instruction',
-              'protected_test': args.protected_pairs, 'source_counts': dict(counts),
+              'protected_test': args.protected_pairs, 'additional_protected_pairs': args.also_protect_pairs,
+              'source_counts': dict(counts),
               'query_groups': len(groups), 'groups_with_both_labels': groups_with_both,
               'pairable_groups': len(pairs)}
 

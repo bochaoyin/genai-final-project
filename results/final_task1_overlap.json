@@ -1,0 +1,8 @@
+{
+  "fit_and_validation_distinct_documents": 2614,
+  "final_distinct_documents": 2500,
+  "exact_whitespace_normalized_overlaps": [],
+  "near_duplicate_threshold": 0.85,
+  "near_duplicates": [],
+  "short_texts_without_five_word_shingles": 0
+}

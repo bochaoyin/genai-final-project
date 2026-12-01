@@ -1,0 +1,15 @@
+{
+  "model": "/home/yhw/.cache/genai-final-models/Qwen2.5-7B-Instruct",
+  "lora": null,
+  "base": true,
+  "pairs": "data/p0_pairs.jsonl",
+  "outdir": "results/final_base_binary_500",
+  "per_domain": 100,
+  "batch_size": 8,
+  "max_model_len": 8192,
+  "seed": 42,
+  "test_instruction": "Treat every condition stated in the query as required. A violation of a specific condition means the document is not fully relevant.",
+  "dry_run": false,
+  "scoring": "Yes logit - No logit at first assistant token",
+  "test_prompt_template": "You are judging whether a document satisfies an information-retrieval query. Follow the relevance instructions carefully.\n\nQuery:\n{query}\n\nRelevance instructions:\n{instruction}\n\nDocument:\n{document}\n\nAnswer with exactly one word: Yes or No."
+}

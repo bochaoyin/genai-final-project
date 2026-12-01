@@ -12,6 +12,8 @@ import random
 import time
 from pathlib import Path
 
+from train_ft1_lora import completion_loss
+
 
 def read_jsonl(path):
     with path.open(encoding="utf-8") as f:
@@ -177,7 +179,7 @@ def main():
             rolling = 0.0
             for i, batch in enumerate(train_loader):
                 batch = {k: v.cuda(non_blocking=True) for k, v in batch.items()}
-                loss = model(**batch).loss
+                loss = completion_loss(model, batch)
                 (loss / args.grad_accum).backward()
                 rolling += loss.item()
                 update = (i + 1) % args.grad_accum == 0 or i + 1 == len(train_loader)
@@ -199,7 +201,7 @@ def main():
             with torch.inference_mode():
                 for batch in val_loader:
                     batch = {k: v.cuda(non_blocking=True) for k, v in batch.items()}
-                    val_loss_sum += model(**batch).loss.item()
+                    val_loss_sum += completion_loss(model, batch).item()
             eval_loss = val_loss_sum / len(val_loader)
             result = {"epoch": epoch, "global_step": global_step,
                       "train_last_loss": loss.item(), "val_loss": eval_loss,

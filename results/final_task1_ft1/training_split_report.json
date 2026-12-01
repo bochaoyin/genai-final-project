@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "heldout_per_domain": 100,
+  "val_ratio": 0.1,
+  "source_rows": 2307,
+  "protected_test_rows": 500,
+  "additional_quarantined_rows": 0,
+  "train_source_rows": 1176,
+  "val_source_rows": 131,
+  "train_sft_examples": 2352,
+  "val_sft_examples": 131,
+  "train_by_domain": {
+    "Books": 248,
+    "Movies": 270,
+    "People": 201,
+    "Medical Case": 250,
+    "Legal Document": 207
+  },
+  "val_by_domain": {
+    "Books": 34,
+    "Movies": 30,
+    "People": 19,
+    "Medical Case": 29,
+    "Legal Document": 19
+  },
+  "test_by_domain": {
+    "Books": 100,
+    "Movies": 100,
+    "People": 100,
+    "Medical Case": 100,
+    "Legal Document": 100
+  },
+  "train_positive_groups": 1176,
+  "val_positive_groups": 131,
+  "model_target": "Final Answer: A/B (P0 format); no checklist supervision",
+  "warning": "test_reference_only is NOT for training; baseline uses data/p0_pairs.jsonl with seed 42 and original sample order",
+  "protected_groups_file": "data\\final_task1\\groups.jsonl",
+  "protected_final_groups": 500,
+  "protected_final_document_hashes": 5500,
+  "rows_excluded_by_extra_protection": 500,
+  "train_rows_excluded_for_validation_document_overlap": 0,
+  "final_exact_document_overlap": 0
+}

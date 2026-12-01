@@ -1,0 +1,381 @@
+{
+  "paper": "https://aclanthology.org/2025.findings-emnlp.726/",
+  "paper_table": 2,
+  "pairing": "Query{k} vs Positive and HN{k} from released Task1 CSVs",
+  "metric": "strict positive score > negative score, macro average over five domains",
+  "elapsed_seconds": 8.02944829990156,
+  "comparison": [
+    {
+      "k": 1,
+      "paper_wr_pct": 28.59,
+      "reproduced_wr_pct": 28.588533445901604,
+      "difference_pp": -0.0014665540983962444
+    },
+    {
+      "k": 2,
+      "paper_wr_pct": 34.0,
+      "reproduced_wr_pct": 33.996936240403464,
+      "difference_pp": -0.003063759596535931
+    },
+    {
+      "k": 3,
+      "paper_wr_pct": 33.14,
+      "reproduced_wr_pct": 33.143063105981064,
+      "difference_pp": 0.0030631059810630745
+    },
+    {
+      "k": 4,
+      "paper_wr_pct": 36.53,
+      "reproduced_wr_pct": 36.527708445018064,
+      "difference_pp": -0.002291554981937338
+    },
+    {
+      "k": 5,
+      "paper_wr_pct": 37.38,
+      "reproduced_wr_pct": 37.384581753929645,
+      "difference_pp": 0.004581753929642218
+    },
+    {
+      "k": 6,
+      "paper_wr_pct": 37.95,
+      "reproduced_wr_pct": 37.945191580998156,
+      "difference_pp": -0.004808419001847142
+    },
+    {
+      "k": 7,
+      "paper_wr_pct": 38.08,
+      "reproduced_wr_pct": 38.1230268131832,
+      "difference_pp": 0.04302681318320367
+    },
+    {
+      "k": 8,
+      "paper_wr_pct": 38.41,
+      "reproduced_wr_pct": 38.40565079170641,
+      "difference_pp": -0.004349208293589868
+    },
+    {
+      "k": 9,
+      "paper_wr_pct": 38.86,
+      "reproduced_wr_pct": 38.85522018466363,
+      "difference_pp": -0.0047798153363700635
+    },
+    {
+      "k": 10,
+      "paper_wr_pct": 39.87,
+      "reproduced_wr_pct": 39.86853708407056,
+      "difference_pp": -0.0014629159294372585
+    }
+  ],
+  "by_domain": {
+    "Books": {
+      "1": {
+        "wins": 221,
+        "ties": 34,
+        "total": 482,
+        "win_rate_pct": 45.850622406639005
+      },
+      "2": {
+        "wins": 231,
+        "ties": 27,
+        "total": 482,
+        "win_rate_pct": 47.9253112033195
+      },
+      "3": {
+        "wins": 231,
+        "ties": 24,
+        "total": 482,
+        "win_rate_pct": 47.9253112033195
+      },
+      "4": {
+        "wins": 237,
+        "ties": 22,
+        "total": 482,
+        "win_rate_pct": 49.170124481327804
+      },
+      "5": {
+        "wins": 230,
+        "ties": 23,
+        "total": 482,
+        "win_rate_pct": 47.71784232365145
+      },
+      "6": {
+        "wins": 247,
+        "ties": 20,
+        "total": 482,
+        "win_rate_pct": 51.2448132780083
+      },
+      "7": {
+        "wins": 243,
+        "ties": 17,
+        "total": 482,
+        "win_rate_pct": 50.4149377593361
+      },
+      "8": {
+        "wins": 233,
+        "ties": 25,
+        "total": 482,
+        "win_rate_pct": 48.3402489626556
+      },
+      "9": {
+        "wins": 260,
+        "ties": 23,
+        "total": 482,
+        "win_rate_pct": 53.941908713692946
+      },
+      "10": {
+        "wins": 222,
+        "ties": 57,
+        "total": 482,
+        "win_rate_pct": 46.058091286307054
+      }
+    },
+    "Movies": {
+      "1": {
+        "wins": 143,
+        "ties": 149,
+        "total": 500,
+        "win_rate_pct": 28.6
+      },
+      "2": {
+        "wins": 173,
+        "ties": 130,
+        "total": 500,
+        "win_rate_pct": 34.6
+      },
+      "3": {
+        "wins": 168,
+        "ties": 112,
+        "total": 500,
+        "win_rate_pct": 33.6
+      },
+      "4": {
+        "wins": 186,
+        "ties": 128,
+        "total": 500,
+        "win_rate_pct": 37.2
+      },
+      "5": {
+        "wins": 174,
+        "ties": 133,
+        "total": 500,
+        "win_rate_pct": 34.8
+      },
+      "6": {
+        "wins": 184,
+        "ties": 115,
+        "total": 500,
+        "win_rate_pct": 36.8
+      },
+      "7": {
+        "wins": 185,
+        "ties": 109,
+        "total": 500,
+        "win_rate_pct": 37.0
+      },
+      "8": {
+        "wins": 192,
+        "ties": 104,
+        "total": 500,
+        "win_rate_pct": 38.4
+      },
+      "9": {
+        "wins": 188,
+        "ties": 115,
+        "total": 500,
+        "win_rate_pct": 37.6
+      },
+      "10": {
+        "wins": 195,
+        "ties": 108,
+        "total": 500,
+        "win_rate_pct": 39.0
+      }
+    },
+    "People": {
+      "1": {
+        "wins": 97,
+        "ties": 19,
+        "total": 420,
+        "win_rate_pct": 23.095238095238095
+      },
+      "2": {
+        "wins": 106,
+        "ties": 22,
+        "total": 420,
+        "win_rate_pct": 25.238095238095237
+      },
+      "3": {
+        "wins": 95,
+        "ties": 17,
+        "total": 420,
+        "win_rate_pct": 22.61904761904762
+      },
+      "4": {
+        "wins": 111,
+        "ties": 18,
+        "total": 420,
+        "win_rate_pct": 26.428571428571427
+      },
+      "5": {
+        "wins": 110,
+        "ties": 17,
+        "total": 420,
+        "win_rate_pct": 26.19047619047619
+      },
+      "6": {
+        "wins": 99,
+        "ties": 17,
+        "total": 420,
+        "win_rate_pct": 23.571428571428573
+      },
+      "7": {
+        "wins": 101,
+        "ties": 23,
+        "total": 420,
+        "win_rate_pct": 24.047619047619047
+      },
+      "8": {
+        "wins": 93,
+        "ties": 15,
+        "total": 420,
+        "win_rate_pct": 22.142857142857142
+      },
+      "9": {
+        "wins": 94,
+        "ties": 11,
+        "total": 420,
+        "win_rate_pct": 22.38095238095238
+      },
+      "10": {
+        "wins": 100,
+        "ties": 14,
+        "total": 420,
+        "win_rate_pct": 23.80952380952381
+      }
+    },
+    "Medical Case": {
+      "1": {
+        "wins": 123,
+        "ties": 73,
+        "total": 479,
+        "win_rate_pct": 25.678496868475992
+      },
+      "2": {
+        "wins": 135,
+        "ties": 77,
+        "total": 479,
+        "win_rate_pct": 28.183716075156575
+      },
+      "3": {
+        "wins": 151,
+        "ties": 72,
+        "total": 479,
+        "win_rate_pct": 31.52400835073069
+      },
+      "4": {
+        "wins": 158,
+        "ties": 90,
+        "total": 479,
+        "win_rate_pct": 32.98538622129436
+      },
+      "5": {
+        "wins": 179,
+        "ties": 83,
+        "total": 479,
+        "win_rate_pct": 37.36951983298539
+      },
+      "6": {
+        "wins": 174,
+        "ties": 74,
+        "total": 479,
+        "win_rate_pct": 36.32567849686848
+      },
+      "7": {
+        "wins": 170,
+        "ties": 74,
+        "total": 479,
+        "win_rate_pct": 35.49060542797495
+      },
+      "8": {
+        "wins": 188,
+        "ties": 61,
+        "total": 479,
+        "win_rate_pct": 39.24843423799582
+      },
+      "9": {
+        "wins": 178,
+        "ties": 69,
+        "total": 479,
+        "win_rate_pct": 37.160751565762006
+      },
+      "10": {
+        "wins": 195,
+        "ties": 64,
+        "total": 479,
+        "win_rate_pct": 40.7098121085595
+      }
+    },
+    "Legal Document": {
+      "1": {
+        "wins": 84,
+        "ties": 106,
+        "total": 426,
+        "win_rate_pct": 19.718309859154928
+      },
+      "2": {
+        "wins": 145,
+        "ties": 77,
+        "total": 426,
+        "win_rate_pct": 34.03755868544601
+      },
+      "3": {
+        "wins": 128,
+        "ties": 79,
+        "total": 426,
+        "win_rate_pct": 30.046948356807512
+      },
+      "4": {
+        "wins": 157,
+        "ties": 53,
+        "total": 426,
+        "win_rate_pct": 36.85446009389671
+      },
+      "5": {
+        "wins": 174,
+        "ties": 49,
+        "total": 426,
+        "win_rate_pct": 40.84507042253521
+      },
+      "6": {
+        "wins": 178,
+        "ties": 40,
+        "total": 426,
+        "win_rate_pct": 41.78403755868545
+      },
+      "7": {
+        "wins": 186,
+        "ties": 38,
+        "total": 426,
+        "win_rate_pct": 43.66197183098591
+      },
+      "8": {
+        "wins": 187,
+        "ties": 41,
+        "total": 426,
+        "win_rate_pct": 43.89671361502347
+      },
+      "9": {
+        "wins": 184,
+        "ties": 34,
+        "total": 426,
+        "win_rate_pct": 43.1924882629108
+      },
+      "10": {
+        "wins": 212,
+        "ties": 43,
+        "total": 426,
+        "win_rate_pct": 49.76525821596244
+      }
+    }
+  }
+}

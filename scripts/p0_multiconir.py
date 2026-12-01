@@ -57,11 +57,11 @@ def field(obj, key):
 
 def text_value(x, name):
     if isinstance(x, str) and x.strip():
-        return x.strip()
+        return x.replace('\r\n', '\n').strip()
     if isinstance(x, dict):
         for k in ("text", "content", "document", "query"):
             if isinstance(x.get(k), str) and x[k].strip():
-                return x[k].strip()
+                return x[k].replace('\r\n', '\n').strip()
     raise ValueError(f"{name} is not a nonempty text string: {str(x)[:120]}")
 
 def norm_domain(s):

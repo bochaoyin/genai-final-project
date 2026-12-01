@@ -1,0 +1,44 @@
+{
+  "k": 5,
+  "prompt": "p0",
+  "requests": 500,
+  "mean_e2e_seconds": 9.198321231365204,
+  "mean_ttft_seconds": 5.450151336669922,
+  "total_wall_seconds": 77.9560470219999,
+  "requests_per_second": 6.413870624544309,
+  "output_tokens": 2500,
+  "batches": [
+    {
+      "requests": 64,
+      "wall_seconds": 5.944082598000023
+    },
+    {
+      "requests": 64,
+      "wall_seconds": 7.215343959000052
+    },
+    {
+      "requests": 64,
+      "wall_seconds": 8.145568666999907
+    },
+    {
+      "requests": 64,
+      "wall_seconds": 9.088030086000003
+    },
+    {
+      "requests": 64,
+      "wall_seconds": 10.447694434999903
+    },
+    {
+      "requests": 64,
+      "wall_seconds": 11.334226917000024
+    },
+    {
+      "requests": 64,
+      "wall_seconds": 12.698057531000018
+    },
+    {
+      "requests": 52,
+      "wall_seconds": 13.083042828999965
+    }
+  ]
+}

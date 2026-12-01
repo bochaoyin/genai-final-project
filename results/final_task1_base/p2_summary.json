@@ -1,0 +1,222 @@
+{
+  "strategy": "p2",
+  "inference_elapsed_seconds": 768.4050511169999,
+  "results": [
+    {
+      "k": 1,
+      "domain": "Books",
+      "total": 100,
+      "correct": 60,
+      "invalid": 2,
+      "output_tokens": 12836,
+      "win_rate": 0.6
+    },
+    {
+      "k": 1,
+      "domain": "Legal Document",
+      "total": 100,
+      "correct": 74,
+      "invalid": 7,
+      "output_tokens": 8479,
+      "win_rate": 0.74
+    },
+    {
+      "k": 1,
+      "domain": "Medical Case",
+      "total": 100,
+      "correct": 78,
+      "invalid": 5,
+      "output_tokens": 8753,
+      "win_rate": 0.78
+    },
+    {
+      "k": 1,
+      "domain": "Movies",
+      "total": 100,
+      "correct": 85,
+      "invalid": 3,
+      "output_tokens": 8966,
+      "win_rate": 0.85
+    },
+    {
+      "k": 1,
+      "domain": "People",
+      "total": 100,
+      "correct": 81,
+      "invalid": 1,
+      "output_tokens": 10308,
+      "win_rate": 0.81
+    },
+    {
+      "k": 1,
+      "domain": "all",
+      "total": 500,
+      "correct": 378,
+      "invalid": 18,
+      "output_tokens": 49342,
+      "win_rate": 0.756
+    },
+    {
+      "k": 4,
+      "domain": "Books",
+      "total": 100,
+      "correct": 74,
+      "invalid": 0,
+      "output_tokens": 10844,
+      "win_rate": 0.74
+    },
+    {
+      "k": 4,
+      "domain": "Legal Document",
+      "total": 100,
+      "correct": 73,
+      "invalid": 4,
+      "output_tokens": 11960,
+      "win_rate": 0.73
+    },
+    {
+      "k": 4,
+      "domain": "Medical Case",
+      "total": 100,
+      "correct": 91,
+      "invalid": 3,
+      "output_tokens": 11570,
+      "win_rate": 0.91
+    },
+    {
+      "k": 4,
+      "domain": "Movies",
+      "total": 100,
+      "correct": 84,
+      "invalid": 2,
+      "output_tokens": 9253,
+      "win_rate": 0.84
+    },
+    {
+      "k": 4,
+      "domain": "People",
+      "total": 100,
+      "correct": 76,
+      "invalid": 3,
+      "output_tokens": 14726,
+      "win_rate": 0.76
+    },
+    {
+      "k": 4,
+      "domain": "all",
+      "total": 500,
+      "correct": 398,
+      "invalid": 12,
+      "output_tokens": 58353,
+      "win_rate": 0.796
+    },
+    {
+      "k": 7,
+      "domain": "Books",
+      "total": 100,
+      "correct": 70,
+      "invalid": 0,
+      "output_tokens": 15404,
+      "win_rate": 0.7
+    },
+    {
+      "k": 7,
+      "domain": "Legal Document",
+      "total": 100,
+      "correct": 75,
+      "invalid": 2,
+      "output_tokens": 17609,
+      "win_rate": 0.75
+    },
+    {
+      "k": 7,
+      "domain": "Medical Case",
+      "total": 100,
+      "correct": 86,
+      "invalid": 0,
+      "output_tokens": 14979,
+      "win_rate": 0.86
+    },
+    {
+      "k": 7,
+      "domain": "Movies",
+      "total": 100,
+      "correct": 84,
+      "invalid": 2,
+      "output_tokens": 14649,
+      "win_rate": 0.84
+    },
+    {
+      "k": 7,
+      "domain": "People",
+      "total": 100,
+      "correct": 77,
+      "invalid": 2,
+      "output_tokens": 22499,
+      "win_rate": 0.77
+    },
+    {
+      "k": 7,
+      "domain": "all",
+      "total": 500,
+      "correct": 392,
+      "invalid": 6,
+      "output_tokens": 85140,
+      "win_rate": 0.784
+    },
+    {
+      "k": 10,
+      "domain": "Books",
+      "total": 100,
+      "correct": 65,
+      "invalid": 1,
+      "output_tokens": 19637,
+      "win_rate": 0.65
+    },
+    {
+      "k": 10,
+      "domain": "Legal Document",
+      "total": 100,
+      "correct": 77,
+      "invalid": 1,
+      "output_tokens": 24255,
+      "win_rate": 0.77
+    },
+    {
+      "k": 10,
+      "domain": "Medical Case",
+      "total": 100,
+      "correct": 72,
+      "invalid": 2,
+      "output_tokens": 20843,
+      "win_rate": 0.72
+    },
+    {
+      "k": 10,
+      "domain": "Movies",
+      "total": 100,
+      "correct": 79,
+      "invalid": 2,
+      "output_tokens": 19699,
+      "win_rate": 0.79
+    },
+    {
+      "k": 10,
+      "domain": "People",
+      "total": 100,
+      "correct": 64,
+      "invalid": 3,
+      "output_tokens": 31136,
+      "win_rate": 0.64
+    },
+    {
+      "k": 10,
+      "domain": "all",
+      "total": 500,
+      "correct": 357,
+      "invalid": 9,
+      "output_tokens": 115570,
+      "win_rate": 0.714
+    }
+  ]
+}

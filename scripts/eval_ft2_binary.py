@@ -64,6 +64,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model', default='models/Qwen2.5-7B-Instruct')
     p.add_argument('--lora', default='checkpoints/ft2_binary_lora')
+    p.add_argument('--base', action='store_true', help='Run the identical scoring procedure on frozen Qwen')
     p.add_argument('--pairs', default='data/p0_pairs.jsonl')
     p.add_argument('--outdir', default='results/ft2_binary_score_500')
     p.add_argument('--per-domain', type=int, default=100)
@@ -82,11 +83,11 @@ def main():
         return
 
     import torch
-    from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
     if not torch.cuda.is_available():
         raise SystemExit('CUDA is unavailable')
-    if not (Path(args.lora)/'adapter_config.json').exists():
+    lora = None if args.base else args.lora
+    if lora and not (Path(lora)/'adapter_config.json').exists():
         raise SystemExit(f'Missing LoRA adapter in {args.lora}')
 
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=False)
@@ -116,12 +117,15 @@ def main():
                 raise ValueError(f'{row["sample_id"]}/{side}: {length} prompt tokens + 1 > {args.max_model_len}')
             sample_prompts.append(rendered)
     print(f'{len(sample_prompts)} document judgments; longest={longest}', flush=True)
-    print('Loading Qwen + binary LoRA ...', flush=True)
+    print('Loading Qwen' + (' + binary LoRA ...' if lora else ' ...'), flush=True)
     model = AutoModelForCausalLM.from_pretrained(
         args.model, dtype=torch.bfloat16, attn_implementation='sdpa',
         trust_remote_code=False, low_cpu_mem_usage=True
     ).to('cuda')
-    model = PeftModel.from_pretrained(model, args.lora, is_trainable=False)
+    if lora:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, lora, is_trainable=False)
     model.eval()
 
     # Store logit differences, not full-vocabulary probabilities. Scores may be
@@ -133,7 +137,7 @@ def main():
             batch = sample_prompts[begin:begin+args.batch_size]
             encoded = tok(batch, add_special_tokens=False, padding=True, return_tensors='pt')
             encoded = {k:v.to('cuda') for k,v in encoded.items()}
-            result = model(**encoded, use_cache=False).logits[:, -1, :]
+            result = model(**encoded, use_cache=False, logits_to_keep=1).logits[:, -1, :]
             delta = (result[:, yes_id].float()-result[:, no_id].float()).cpu().tolist()
             scores.extend(delta)
             if (begin // args.batch_size + 1) % 20 == 0 or begin + len(batch) == len(sample_prompts):
@@ -143,7 +147,7 @@ def main():
 
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    (outdir/'config.json').write_text(json.dumps(vars(args)|{'scoring':'Yes logit - No logit at first assistant token',
+    (outdir/'config.json').write_text(json.dumps(vars(args)|{'lora':lora,'scoring':'Yes logit - No logit at first assistant token',
         'test_prompt_template':BINARY_PROMPT},indent=2,ensure_ascii=False),encoding='utf-8')
     aggregate = defaultdict(lambda:{'correct':0,'total':0,'ties':0})
     with (outdir/'predictions.jsonl').open('w',encoding='utf-8') as fout:
@@ -160,7 +164,7 @@ def main():
     total=sum(v['total'] for v in aggregate.values())
     correct=sum(v['correct'] for v in aggregate.values())
     summary={'method':'Binary relevance scoring, rank by first-token Yes/No log-odds',
-             'model':args.model,'lora':str(Path(args.lora).resolve()),'seed':args.seed,
+             'model':args.model,'lora':str(Path(lora).resolve()) if lora else None,'seed':args.seed,
              'elapsed_sec':round(time.monotonic()-started,2),
              'overall':{'correct':correct,'total':total,'win_rate':round(correct/total,6),
                         'ties':sum(v['ties'] for v in aggregate.values())},
